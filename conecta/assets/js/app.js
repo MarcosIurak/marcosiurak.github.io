@@ -138,8 +138,7 @@ function seed(){
 let S;
 const load=()=>{try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-S=(window.claude?.hot?.data&&window.claude.hot.data.pac)?window.claude.hot.data:(load()||{pac:seed(),user:null,used:[],sel:{},guia:null,filtro:'todos'});
-window.claude?.hot?.snapshot?.(()=>S);
+S=load()||{pac:seed(),user:null,used:[],sel:{},guia:null,filtro:'todos'};
 
 const st=p=>p.status!=='atendido'&&parse(p.retorno)<today()?'atrasado':p.status;
 const LBL={enviado:'Aguardando UBS',recebido:'Recebido',atendido:'Atendido',atrasado:'Atrasado'};
@@ -549,10 +548,7 @@ async function savePdf(p,btn){
  const name='plano-de-alta-'+p.cod+'.pdf';
  if(btn)btn.disabled=true;
  try{
-  const dl=window.claude?.use?await window.claude.use('downloads'):undefined;
-  if(dl){await dl.save({filename:name,data:blob});toast('PDF salvo: '+name)}
-  else if(dl===null){toast('Download indisponível nesta visualização.')}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('PDF gerado: '+name)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('PDF gerado: '+name);
  }catch(e){toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível salvar o PDF aqui.')}
  finally{if(btn)btn.disabled=false}
 }
@@ -568,7 +564,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-link]');if
  copiar(el).then(()=>{log(p,quem,'Copiou o link do plano para outro profissional','a');save();toast('Link copiado. Abre só com login profissional, até '+br(p.exp)+'.')},
   ()=>{document.getElementById('ld-'+p.id).open=true;el.focus();el.select();toast('Link selecionado. Copie com Ctrl+C.')})});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pdf]');if(t)savePdf(byId(Number(t.dataset.pdf)),t)});
-window.claude?.use?.('downloads');
 
 // Enviar ao paciente (e-mail ou WhatsApp) e visão do paciente no celular
 // LGPD: a mensagem leva só o primeiro nome, o código e a UBS, sem dados clínicos.
