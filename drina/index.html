@@ -1,0 +1,776 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Drina no WhatsApp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: celular do cidadão (WhatsApp simulado) à esquerda, painel da Prefeitura à direita; abas em telas estreitas. */
+:root{
+  --paper:#FFFDF9; --surface:#FFFFFF; --ink:#292231; --mute:#5E4A5B; --line:#E9E0E6;
+  --plum:#302338; --on-plum:#FFFFFF; --on-plum-mute:#E9D9E4;
+  --rose:#A72C61; --on-rose:#FFFFFF; --rose-bg:#F9E8EF; --rose-line:#DFB6CA;
+  --green:#1F6B50; --on-green:#FFFFFF; --green-bg:#E3F4EC; --green-line:#8FC4AE;
+  --amber:#7A4F00; --amber-bg:#FFF2D8; --amber-line:#D5B777; --amber-ink:#4A3000;
+  --red:#A3321F; --on-red:#FFFFFF; --red-bg:#FDE4DF; --red-line:#E39A8C; --red-ink:#5C1B10;
+  --wa-bg:#EFE7DE; --wa-bar:#FFFFFF; --wa-user:#D9FDD3; --wa-bot:#FFFFFF; --wa-qr:#0A6B52; --wa-input:#FFFFFF; --wa-chip:#E1F2FB;
+  --shadow:rgba(48,35,56,.14);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16111A; --surface:#211A26; --ink:#F3ECF1; --mute:#BCA9B8; --line:#3A2F41;
+  --plum:#0F0B12; --on-plum:#FFFFFF; --on-plum-mute:#D9C6D3;
+  --rose:#E683AE; --on-rose:#2A0E1B; --rose-bg:#3A1F2C; --rose-line:#6E3A54;
+  --green:#5FC39C; --on-green:#0B1F17; --green-bg:#173327; --green-line:#2F6B53;
+  --amber:#EBB85C; --amber-bg:#36290F; --amber-line:#6B5424; --amber-ink:#FBE6BD;
+  --red:#F28C78; --on-red:#2B0A05; --red-bg:#3D1C16; --red-line:#7A3428; --red-ink:#FBD3CB;
+  --wa-bg:#0B141A; --wa-bar:#202C33; --wa-user:#005C4B; --wa-bot:#202C33; --wa-qr:#25D3A6; --wa-input:#2A3942; --wa-chip:#1D3340;
+  --shadow:rgba(0,0,0,.45); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#16111A; --surface:#211A26; --ink:#F3ECF1; --mute:#BCA9B8; --line:#3A2F41;
+  --plum:#0F0B12; --on-plum:#FFFFFF; --on-plum-mute:#D9C6D3;
+  --rose:#E683AE; --on-rose:#2A0E1B; --rose-bg:#3A1F2C; --rose-line:#6E3A54;
+  --green:#5FC39C; --on-green:#0B1F17; --green-bg:#173327; --green-line:#2F6B53;
+  --amber:#EBB85C; --amber-bg:#36290F; --amber-line:#6B5424; --amber-ink:#FBE6BD;
+  --red:#F28C78; --on-red:#2B0A05; --red-bg:#3D1C16; --red-line:#7A3428; --red-ink:#FBD3CB;
+  --wa-bg:#0B141A; --wa-bar:#202C33; --wa-user:#005C4B; --wa-bot:#202C33; --wa-qr:#25D3A6; --wa-input:#2A3942; --wa-chip:#1D3340;
+  --shadow:rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper);color:var(--ink)}
+body{font:15px/1.45 var(--font)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+
+.top{background:var(--plum);color:var(--on-plum)}
+.top-in{max-width:1280px;margin:0 auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.brand .av{width:42px;height:42px;font-size:18px}
+.brand h1{margin:0;font-size:20px;line-height:1.2}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--on-plum-mute)}
+.reset{background:transparent;border:1px solid var(--on-plum-mute);color:var(--on-plum);border-radius:999px;padding:7px 14px;font-size:13px}
+.reset:hover{background:rgba(255,255,255,.08)}
+
+.tabs{display:none;max-width:1280px;margin:0 auto;padding-block:12px 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:8px}
+.tab{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 10px;font-weight:600;font-size:14px;position:relative}
+.tab[aria-selected="true"]{background:var(--rose);color:var(--on-rose);border-color:var(--rose)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:var(--on-red);font-size:12px;margin-left:6px}
+
+.app{max-width:1280px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:28px;align-items:start}
+.pane{min-width:0}
+.hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.hint b{color:var(--ink)}
+
+/* Celular */
+.phone{position:relative;height:min(740px,calc(100dvh - 140px));min-height:540px;background:var(--wa-bg);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 26px var(--shadow)}
+.bar{background:var(--wa-bar);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--on-rose);display:grid;place-items:center;font-weight:700;flex:none}
+.bar b{display:block;font-size:16px}
+.bar small{color:var(--mute);font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 14px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth}
+.day{align-self:center;background:var(--wa-chip);color:var(--ink);font-size:12px;padding:4px 10px;border-radius:8px;margin-bottom:4px}
+.msg{max-width:86%;padding:8px 11px 5px;border-radius:12px;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.1);overflow-wrap:anywhere}
+.msg.wide{max-width:94%}
+.bot{background:var(--wa-bot);align-self:flex-start;border-top-left-radius:3px}
+.user{background:var(--wa-user);align-self:flex-end;border-top-right-radius:3px}
+.agent{background:var(--wa-bot);align-self:flex-start;border-top-left-radius:3px;border-left:3px solid var(--amber)}
+.agent .who{display:block;font-size:12px;font-weight:700;color:var(--amber)}
+.msg .foot{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:2px;color:var(--mute);font-size:11px}
+.listen{background:none;border:0;padding:0;font-size:11px;color:var(--wa-qr);font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.listen svg{width:13px;height:13px}
+.qr{display:grid;gap:6px;align-self:flex-start;width:86%}
+.qr button{background:var(--wa-bot);color:var(--wa-qr);border:0;text-align:center;font-weight:700;font-size:15px;padding:10px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.qr button:hover{filter:brightness(.97)}
+.tag{display:inline-block;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-top:6px}
+
+.audio{display:flex;align-items:center;gap:9px;min-width:200px}
+.play{width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--on-green);display:grid;place-items:center;border:0;flex:none}
+.play svg{width:14px;height:14px}
+.wave{display:flex;align-items:center;gap:2px;height:26px;flex:1}
+.wave i{display:block;width:3px;background:var(--green);opacity:.65;border-radius:2px}
+.trans{font-size:13px;color:var(--mute);border-top:1px solid var(--green-line);margin-top:6px;padding-top:4px}
+.photo{display:block;width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.loc{display:flex;gap:10px;align-items:center}
+.pin{width:44px;height:44px;border-radius:8px;background:var(--green-bg);color:var(--green);display:grid;place-items:center;flex:none}
+.pin svg{width:22px;height:22px}
+
+.card{border-radius:10px;padding:10px 12px;font-size:14px}
+.card h4{margin:0 0 4px;font-size:14px}
+.card.sum{background:var(--green-bg);border:1px solid var(--green-line)}
+.card.proto{background:var(--surface);border:1px solid var(--line)}
+.card.alert{background:var(--red-bg);border:1px solid var(--red-line);color:var(--red-ink)}
+.card.alert h4{color:var(--red)}
+.card.warn{background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber-ink)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 0}
+.card dt{color:var(--mute)} .card dd{margin:0;font-weight:600}
+.code{font-size:19px;font-weight:700;color:var(--rose);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps li{display:flex;gap:8px;align-items:center;padding:2px 0;font-size:13px;color:var(--mute)}
+.steps li::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--line);flex:none}
+.steps li.done{color:var(--ink);font-weight:700}
+.steps li.done::before{background:var(--green);border-color:var(--green)}
+.steps li.now{color:var(--ink);font-weight:700}
+.steps li.now::before{border-color:var(--amber);background:var(--amber-bg)}
+
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+.inputbar{display:flex;gap:6px;align-items:center;padding:8px;background:transparent}
+.field{flex:1;display:flex;align-items:center;gap:4px;background:var(--wa-input);border-radius:24px;padding:4px 6px 4px 14px;min-width:0}
+.field input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:8px 0;min-width:0}
+.field input:focus{outline:none}
+.field:focus-within{box-shadow:0 0 0 2px var(--wa-qr)}
+.ib{background:none;border:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.ib svg{width:20px;height:20px}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:var(--on-green);display:grid;place-items:center;flex:none}
+.send svg{width:20px;height:20px}
+
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--wa-bar);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px;display:grid;gap:8px;box-shadow:0 -8px 24px var(--shadow)}
+.sheet p{margin:0 0 2px;font-size:13px;color:var(--mute)}
+.sheet button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.sheet button svg{width:18px;height:18px;color:var(--green);flex:none}
+.sheet .cancel{justify-content:center;color:var(--mute)}
+
+/* Painel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:18px}
+.ph h2{margin:0;font-size:20px;text-wrap:balance}
+.ph p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.stat.urg b{color:var(--red)}
+h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--rose-line);background:var(--rose-bg)}
+.btn.primary{background:var(--rose);color:var(--on-rose);border-color:var(--rose)}
+.btn.primary:hover{filter:brightness(1.05)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.occ{border:1px solid var(--line);border-left:5px solid var(--green-line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.occ.p-urgente{border-left-color:var(--red)}
+.occ.p-alta{border-left-color:var(--amber)}
+.occ.done{opacity:.72}
+.occ.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%{background:var(--rose-bg)}100%{background:transparent}}
+.occ-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.pid{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill.urgente{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.pill.alta{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.pill.normal{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.pill.voce{background:var(--rose-bg);color:var(--rose);border-color:var(--rose-line)}
+.occ .ttl{font-weight:700;font-size:16px}
+.occ .meta{font-size:13px;color:var(--mute)}
+.occ .rel{font-size:13px;font-style:italic}
+.occ .side{grid-row:1/span 5;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.occ .thumb{width:84px;height:63px;object-fit:cover;border-radius:8px}
+.track{display:flex;gap:3px;margin-top:6px}
+.track i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.track i.on{background:var(--green)}
+.st{font-size:13px;font-weight:600}
+.empty{color:var(--mute);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:12px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.log li{display:flex;gap:10px}
+.log time{color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+.fila{border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:899px){
+  .tabs{display:flex}
+  .app{grid-template-columns:minmax(0,1fr);padding-block:12px 32px}
+  .pane:not(.active){display:none}
+  .phone{height:calc(100dvh - 190px)}
+  .chatpane{max-width:460px;width:100%;margin:0 auto}
+}
+@media (max-width:480px){
+  .occ{grid-template-columns:minmax(0,1fr)}
+  .occ .side{grid-row:auto;grid-column:1;flex-direction:row;align-items:center;justify-content:space-between}
+  .stat b{font-size:22px}
+  .panel{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .typing i,.occ.flash{animation:none}
+  .chat{scroll-behavior:auto}
+}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="av" aria-hidden="true">D</div>
+      <div>
+        <h1>Drina · protótipo funcional</h1>
+        <p>Assistente da Prefeitura de Londrina no WhatsApp. Dados fictícios.</p>
+      </div>
+    </div>
+    <button class="reset" id="reset" type="button">Reiniciar demonstração</button>
+  </div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-chat" aria-selected="true" data-pane="chat">Cidadão (WhatsApp)<span class="badge" id="badge-chat" hidden>0</span></button>
+  <button class="tab" role="tab" id="tab-panel" aria-selected="false" data-pane="panel">Painel da Prefeitura<span class="badge" id="badge-panel" hidden>0</span></button>
+</div>
+
+<main class="app">
+  <section class="pane chatpane active" id="pane-chat" aria-label="Conversa no WhatsApp">
+    <p class="hint"><b>Experimente:</b> toque nas respostas, escreva livremente (ex.: “caiu uma árvore na fiação”, “mudei de endereço”, “quando vence o IPTU?”) ou toque no microfone para simular um áudio.</p>
+    <div class="phone">
+      <div class="bar">
+        <div class="av" aria-hidden="true">D</div>
+        <div><b>Drina</b><small id="status">Assistente de Londrina · online</small></div>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="inputbar" id="form" autocomplete="off">
+        <div class="field">
+          <input id="msg" type="text" placeholder="Digite ou envie um áudio" aria-label="Mensagem">
+          <button class="ib" type="button" id="clip" aria-label="Enviar foto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l9-9a3.7 3.7 0 015.2 5.2l-9 9a1.8 1.8 0 01-2.6-2.6l8.3-8.3"/></svg>
+          </button>
+        </div>
+        <button class="send" type="submit" id="sendbtn" aria-label="Gravar áudio">
+          <svg id="ico-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+          <svg id="ico-send" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M3 20.5l18-8.5L3 3.5l2.5 7L15 12l-9.5 1.5z"/></svg>
+        </button>
+      </form>
+      <div class="sheet" id="sheet" hidden>
+        <p>Simulação de áudio: escolha o que a pessoa falou.</p>
+        <button type="button" data-say="Tem um buraco enorme na minha rua."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>“Tem um buraco enorme na minha rua.”</button>
+        <button type="button" data-say="A lâmpada do poste da minha rua está apagada faz uma semana."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>“A lâmpada do poste está apagada faz uma semana.”</button>
+        <button type="button" data-say="Caiu uma árvore em cima da fiação aqui na rua!"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>“Caiu uma árvore em cima da fiação aqui na rua!”</button>
+        <button type="button" class="cancel" id="sheet-cancel">Cancelar</button>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <section class="pane panel" id="pane-panel" aria-label="Painel da Prefeitura">
+    <div class="ph">
+      <h2>Central de ocorrências</h2>
+      <p>Painel da Prefeitura. Recebe na hora o que o cidadão registra pela Drina, já classificado e encaminhado ao setor.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-open">0</b><span>Abertas</span></div>
+      <div class="stat urg"><b id="s-urg">0</b><span>Urgentes</span></div>
+      <div class="stat"><b id="s-done">0</b><span>Concluídas</span></div>
+    </div>
+    <div>
+      <h3>Enviar aviso ao cidadão</h3>
+      <div class="actions">
+        <button class="btn" type="button" id="n-sus">Lembrete de consulta (SUS)</button>
+        <button class="btn" type="button" id="n-iptu">Prazo do IPTU</button>
+        <button class="btn" type="button" id="n-chuva">Alerta de chuva forte</button>
+      </div>
+    </div>
+    <div id="fila" hidden></div>
+    <div>
+      <h3>Ocorrências</h3>
+      <ol class="list" id="list"></ol>
+    </div>
+    <div>
+      <h3>Registro de atividades</h3>
+      <ul class="log" id="log"></ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const chat=$('#chat'), input=$('#msg'), sheet=$('#sheet'), fileIn=$('#file');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\s-]/g,' ').replace(/\s+/g,' ').trim();
+const has=(n,kws)=>kws.some(k=>new RegExp('(^|\\s)'+k).test(n));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canSpeak=(()=>{try{return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
+
+const STEPS=['Registrado','Encaminhado ao setor','Em atendimento','Concluído'];
+const CATS=[
+  {nome:'Buraco na via',setor:'Obras e Pavimentação',kw:['buraco','cratera','asfalto','pavimento','esburacad']},
+  {nome:'Lâmpada apagada',setor:'Iluminação Pública',kw:['lampada','poste','iluminacao','escur','apagad']},
+  {nome:'Árvore caída ou poda',setor:'Meio Ambiente',kw:['arvore','galho','poda','tronco']},
+  {nome:'Lixo ou entulho',setor:'Limpeza Urbana',kw:['lixo','entulho','sujeira','descarte','mato']},
+  {nome:'Vazamento ou esgoto',setor:'Água e Esgoto',kw:['vazamento','vazando','esgoto','bueiro','cano']},
+  {nome:'Calçada danificada',setor:'Obras e Pavimentação',kw:['calcada','passeio','meio-fio','meio fio']},
+];
+const RISKS=[
+  {kw:['fiacao','fio','fios','choque','eletric'],nome:'Fiação rompida ou exposta',setor:'Defesa Civil + Copel'},
+  {kw:['incendio','fogo','fumaca','pegando fogo'],nome:'Incêndio',setor:'Bombeiros + Defesa Civil'},
+  {kw:['alagad','alagando','alagamento','enchente','correnteza','inundad'],nome:'Alagamento',setor:'Defesa Civil'},
+  {kw:['desab','desliz','rachadura grande','caindo'],nome:'Desabamento ou deslizamento',setor:'Defesa Civil'},
+  {kw:['cheiro de gas','vazamento de gas','gas vazando'],nome:'Vazamento de gás',setor:'Bombeiros + Defesa Civil'},
+  {kw:['ferid','socorro','preso','presa'],nome:'Pessoa em risco',setor:'Bombeiros + SAMU'},
+];
+const ADDRS=['Av. Higienópolis, 1000 · Centro','Rua Pernambuco, 540 · Centro','Av. Saul Elkind, 2200 · Zona Norte','Rua Tietê, 315 · Jd. Bandeirantes','Av. Madre Leônia Milito, 1500 · Gleba Palhano'];
+
+const ico={
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+};
+
+let S;
+function fresh(){
+  return {
+    flow:null, draft:{}, misses:0, next:124, clock:9*60+41, rateId:null, consent:[],
+    protocols:[
+      {id:'DRI-000121',cat:'Lâmpada apagada',setor:'Iluminação Pública',end:'Rua Tietê, 315 · Jd. Bandeirantes',prio:'Normal',status:2,origem:'Texto',hora:'08:12',relato:'poste apagado na frente da escola',mine:false},
+      {id:'DRI-000122',cat:'Árvore caída ou poda',setor:'Meio Ambiente',end:'Av. Saul Elkind, 2200 · Zona Norte',prio:'Alta',status:1,origem:'Áudio',hora:'08:57',relato:'galho grande pendurado na calçada',mine:false},
+      {id:'DRI-000123',cat:'Buraco na via',setor:'Obras e Pavimentação',end:'Av. Higienópolis, 1000 · Centro',prio:'Normal',status:1,origem:'Áudio',hora:'ontem',relato:'tem um buraco na minha rua',mine:true},
+    ],
+    log:[{t:'08:00',txt:'Turno iniciado. 3 ocorrências em aberto.'}],
+    fila:null
+  };
+}
+const now=()=>{const h=Math.floor(S.clock/60)%24,m=S.clock%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+
+/* ---------- chat rendering ---------- */
+function scroll(){chat.scrollTop=chat.scrollHeight}
+function foot(speakText){
+  let h='<div class="foot">';
+  if(speakText&&canSpeak) h+='<button type="button" class="listen" aria-label="Ouvir mensagem">'+ico.spk+'Ouvir</button>';
+  return h+'<span>'+now()+'</span></div>';
+}
+function speak(text){
+  if(!canSpeak) return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=1;speechSynthesis.speak(u);}catch(e){}
+}
+function addMsg(cls,html,opts={}){
+  const d=document.createElement('div');
+  d.className='msg '+cls+(opts.wide?' wide':'');
+  d.innerHTML=html+foot(cls!=='user');
+  const b=d.querySelector('.listen');
+  if(b) b.addEventListener('click',()=>{const c=d.cloneNode(true);c.querySelectorAll('.foot,.tag').forEach(x=>x.remove());speak(c.textContent.replace(/\s+/g,' '))});
+  chat.appendChild(d); scroll();
+  if(cls!=='user') ping('chat');
+  return d;
+}
+let typingEl=null, queue=Promise.resolve();
+function showTyping(){
+  if(typingEl) return;
+  typingEl=document.createElement('div');typingEl.className='msg bot typing';typingEl.setAttribute('aria-label','Drina está digitando');
+  typingEl.innerHTML='<i></i><i></i><i></i>';chat.appendChild(typingEl);scroll();
+  $('#status').textContent='digitando…';
+}
+function hideTyping(){if(typingEl){typingEl.remove();typingEl=null}$('#status').textContent='Assistente de Londrina · online'}
+function bot(html,opts={}){
+  const gen=S.gen;
+  queue=queue.then(async()=>{
+    if(gen!==S.gen) return;
+    showTyping();
+    await wait(opts.instant?0:(reduce?250:Math.min(1300,450+html.replace(/<[^>]+>/g,'').length*9)));
+    hideTyping();
+    if(gen!==S.gen) return;
+    S.clock+=opts.instant?0:0;
+    addMsg(opts.agent?'agent':'bot',opts.agent?'<span class="who">'+esc(opts.agent)+'</span>'+html:html,opts);
+    if(opts.qr) setQR(opts.qr);
+  });
+  return queue;
+}
+function clearQR(){chat.querySelectorAll('.qr').forEach(q=>q.remove())}
+function setQR(items){
+  clearQR();
+  const box=document.createElement('div');box.className='qr';
+  items.slice(0,3).forEach(it=>{
+    const o=typeof it==='string'?{label:it}:it;
+    const b=document.createElement('button');b.type='button';b.textContent=o.label;
+    b.addEventListener('click',()=>{
+      if(o.keep){o.do();return}
+      clearQR();
+      if(!o.silent) userText(o.label,false);
+      if(o.do) o.do(); else route(o.label,{});
+    });
+    box.appendChild(b);
+  });
+  chat.appendChild(box);scroll();
+}
+function userText(text,doRoute=true,meta={}){
+  clearQR(); S.clock+=1;
+  addMsg('user',esc(text));
+  if(doRoute) route(text,meta);
+}
+function waveHTML(){const hs=[8,16,24,12,20,26,10,18,22,8,14,20,10,16];return '<span class="wave">'+hs.map(h=>'<i style="height:'+h+'px"></i>').join('')+'</span>'}
+function userAudio(text){
+  clearQR(); S.clock+=1;
+  const d=addMsg('user','<div class="audio"><button type="button" class="play" aria-label="Ouvir áudio">'+ico.play+'</button>'+waveHTML()+'<span style="font-size:12px">0:0'+(4+text.length%6)+'</span></div><div class="trans">Transcrição: “'+esc(text)+'”</div>');
+  d.querySelector('.play').addEventListener('click',()=>speak(text));
+  route(text,{audio:true});
+}
+function userLocation(addr){
+  clearQR(); S.clock+=1;
+  addMsg('user','<div class="loc"><span class="pin">'+ico.pin+'</span><div><b>Localização atual</b><br><span style="font-size:13px">'+esc(addr)+'</span></div></div>');
+}
+function userPhoto(url){
+  clearQR(); S.clock+=1;
+  addMsg('user','<img class="photo" alt="Foto enviada pelo cidadão" src="'+url+'">');
+}
+function stepsHTML(st){return '<ul class="steps">'+STEPS.map((s,i)=>'<li class="'+((i<st||st===3)?'done':(i===st?'now':''))+'">'+s+'</li>').join('')+'</ul>'}
+function protoCard(p){
+  return '<div class="card proto"><h4>Protocolo</h4><div class="code">'+p.id+'</div><div style="font-size:13px;margin-top:2px">'+esc(p.cat)+' · '+esc(p.end)+'</div><div style="font-size:13px;color:var(--mute)">Setor: '+esc(p.setor)+'</div>'+stepsHTML(p.status)+'</div>';
+}
+const menuQR=['Registrar problema','Acompanhar pedido','Tirar dúvida'];
+
+/* ---------- conversation logic ---------- */
+function classify(n){return CATS.find(c=>has(n,c.kw))}
+function riskOf(n){return RISKS.find(r=>has(n,r.kw))}
+
+function route(raw,meta){
+  const n=norm(raw);
+  const greet=/^(oi|ola|bom dia|boa tarde|boa noite|menu|inicio|voltar ao menu|voltar)\b/.test(n) && n.split(' ').length<=4 && !classify(n) && !riskOf(n);
+  if(greet){S.flow=null;S.misses=0;return menu()}
+  if(riskOf(n) && S.flow!=='consent_addr' && S.flow!=='human') return risk(raw,meta);
+  switch(S.flow){
+    case 'reg_what': return regWhat(raw,meta);
+    case 'reg_where': return regWhere(raw);
+    case 'reg_photo': return /pular|sem foto|nao tenho/.test(n)?regConfirm():bot('Toque em <b>Enviar foto</b> ou em <b>Pular foto</b>.',{qr:photoQR()});
+    case 'reg_confirm': return regConfirmAnswer(n);
+    case 'risk': return riskAnswer(raw,n);
+    case 'duvida': return duvida(n);
+    case 'consent': return consentAnswer(n);
+    case 'consent_pick': return consentPick(n);
+    case 'consent_addr': return consentAddr(raw);
+    case 'human': return humanMsg(raw);
+  }
+  return top(raw,n,meta);
+}
+function menu(){
+  bot('Olá! Eu sou a Drina, assistente da Prefeitura de Londrina. Como posso ajudar?',{qr:menuQR});
+}
+function top(raw,n,meta){
+  if(/registrar|reclamar|problema|denunciar/.test(n)) return startReg();
+  const c=classify(n);
+  if(c){S.draft={cat:c,origem:meta.audio?'Áudio':'Texto',relato:raw};return askWhere()}
+  if(/acompanhar|pedido|protocolo|dri/.test(n)) return acompanhar(n);
+  if(/mudei|mudanca|novo endereco|trocar endereco|atualizar endereco|endereco novo/.test(n)) return consentStart();
+  if(/atendente|pessoa|humano|falar com alguem/.test(n)) return human();
+  if(/duvida|pergunta/.test(n)) return startDuvida();
+  const f=faq(n); if(f) return answerFaq(f);
+  return miss();
+}
+function miss(){
+  S.misses++;
+  if(S.misses<2){
+    return bot('Não consegui entender direito. Pode me dizer qual é o problema? Por exemplo: buraco, lâmpada apagada, árvore caída.',{qr:menuQR});
+  }
+  S.misses=0;S.flow=null;
+  bot('Tudo bem, vou chamar uma pessoa para ajudar você. O que você já contou fica salvo.',{qr:[{label:'Falar com atendente',do:human},{label:'Tentar de novo',do:menu}]});
+}
+
+/* Registrar problema */
+function startReg(){
+  S.flow='reg_what';S.draft={};S.misses=0;
+  bot('Certo. Qual é o problema? Pode escrever ou mandar um áudio. Ex.: buraco, lâmpada apagada, árvore caída, lixo, vazamento.');
+}
+function regWhat(raw,meta){
+  const c=classify(norm(raw));
+  if(!c){
+    S.misses++;
+    if(S.misses>=2){S.flow=null;return miss()}
+    return bot('Não consegui identificar o tipo. Escolha um ou descreva com outras palavras:',{qr:['Buraco na rua','Lâmpada apagada','Árvore ou galho']});
+  }
+  S.misses=0;
+  S.draft=Object.assign(S.draft,{cat:c,origem:meta.audio?'Áudio':'Texto',relato:raw});
+  askWhere();
+}
+function askWhere(){
+  S.flow='reg_where';
+  bot('Entendi: <b>'+esc(S.draft.cat.nome.toLowerCase())+'</b>. Onde fica? Envie a localização ou escreva o endereço.',{qr:[
+    {label:'Enviar localização',silent:true,do:()=>{const a=pickAddr();userLocation(a);S.draft.end=a;askPhoto()}},
+    {label:'Digitar endereço',do:()=>{bot('Pode escrever: rua, número e bairro.');setTimeout(()=>input.focus(),50)}}
+  ]});
+}
+function pickAddr(){return ADDRS[Math.floor(Math.random()*ADDRS.length)]}
+function regWhere(raw){
+  if(raw.trim().length<6) return bot('Preciso de um pouco mais de detalhe: rua, número e bairro.');
+  S.draft.end=raw.trim();askPhoto();
+}
+function photoQR(){
+  return [
+    {label:'Enviar foto',keep:true,do:()=>fileIn.click()},
+    {label:'Usar foto de exemplo',silent:true,do:()=>{const u=samplePhoto();userPhoto(u);S.draft.foto=u;regConfirm()}},
+    {label:'Pular foto',do:regConfirm}
+  ];
+}
+function askPhoto(){
+  S.flow='reg_photo';
+  if(S.draft.foto) return regConfirm();
+  bot('Se puder, envie uma foto. Ela ajuda a equipe a chegar preparada.',{qr:photoQR()});
+}
+function regConfirm(){
+  S.flow='reg_confirm';const d=S.draft;
+  bot('<div class="card sum"><h4>Confirme antes de enviar</h4><dl><dt>Problema</dt><dd>'+esc(d.cat.nome)+'</dd><dt>Local</dt><dd>'+esc(d.end)+'</dd><dt>Foto</dt><dd>'+(d.foto?'1 foto anexada':'sem foto')+'</dd><dt>Setor</dt><dd>'+esc(d.cat.setor)+'</dd></dl></div>',{wide:true,qr:['Confirmar e registrar','Corrigir informações']});
+}
+function regConfirmAnswer(n){
+  if(/confirm|sim|isso|ok|certo|pode/.test(n)) return register();
+  if(/corrig|nao|errad|mudar/.test(n)){S.draft={};return startReg()}
+  bot('Toque em <b>Confirmar e registrar</b> ou em <b>Corrigir informações</b>.',{qr:['Confirmar e registrar','Corrigir informações']});
+}
+function register(){
+  const d=S.draft;
+  const p={id:'DRI-'+String(S.next++).padStart(6,'0'),cat:d.cat.nome,setor:d.cat.setor,end:d.end,prio:/rvore/.test(d.cat.nome)?'Alta':'Normal',status:1,origem:d.origem,hora:now(),relato:d.relato,foto:d.foto,mine:true,fresh:true};
+  S.protocols.push(p);S.flow=null;S.draft={};
+  addLog('Nova ocorrência '+p.id+' ('+p.cat+') encaminhada a '+p.setor+'.');
+  renderPanel();ping('panel');
+  bot('Pronto! Sua solicitação foi registrada e enviada ao setor responsável.');
+  bot(protoCard(p),{wide:true});
+  bot('Vou avisar aqui a cada novidade. Você também pode perguntar “como está meu pedido?”.',{qr:['Acompanhar pedido','Voltar ao menu']});
+}
+
+/* Risco imediato */
+function risk(raw,meta){
+  const n=norm(raw);const r=riskOf(n);
+  const p={id:'DRI-'+String(S.next++).padStart(6,'0'),cat:r.nome,setor:r.setor,end:'Aguardando localização',prio:'Urgente',status:1,origem:meta.audio?'Áudio':'Texto',hora:now(),relato:raw,mine:true,fresh:true};
+  S.protocols.push(p);S.flow='risk';S.riskId=p.id;S.draft={};
+  addLog('ALERTA '+p.id+': '+p.cat+'. '+p.setor+' notificados automaticamente.');
+  renderPanel();ping('panel');
+  bot('<div class="card alert"><h4>Risco imediato</h4>Afaste-se do local e não toque em nada. Se houver perigo agora, ligue:<br><b>193 Bombeiros</b><br><b>199 Defesa Civil</b><br><b>192 SAMU</b></div>',{wide:true,instant:true});
+  bot('Já avisei a equipe de plantão ('+esc(r.setor)+') com o seu relato. Protocolo <b>'+p.id+'</b>. Pode enviar a localização para chegarem mais rápido?',{qr:[
+    {label:'Enviar localização',silent:true,do:()=>{const a=pickAddr();userLocation(a);riskLocated(a)}},
+    {label:'Já liguei',do:riskCalled}
+  ]});
+}
+function riskLocated(a){
+  const p=S.protocols.find(x=>x.id===S.riskId);if(p){p.end=a;renderPanel();addLog(p.id+': localização recebida ('+a+').')}
+  S.flow=null;
+  bot('Localização enviada à equipe. Fique em local seguro e longe do perigo. Eu aviso aqui quando a equipe estiver a caminho.',{qr:['Já liguei','Voltar ao menu']});
+}
+function riskCalled(){
+  S.flow=null;
+  bot('Obrigada. A equipe também recebeu o alerta pelo protocolo. Fique em local seguro.',{qr:['Voltar ao menu']});
+}
+function riskAnswer(raw,n){
+  if(/liguei/.test(n)) return riskCalled();
+  if(raw.trim().length>=6) return riskLocated(raw.trim());
+  bot('Envie a localização ou escreva o endereço.',{qr:[{label:'Enviar localização',silent:true,do:()=>{const a=pickAddr();userLocation(a);riskLocated(a)}},{label:'Já liguei',do:riskCalled}]});
+}
+
+/* Acompanhar */
+function acompanhar(n){
+  S.flow=null;
+  const m=n.match(/dri\s*-?\s*0*(\d+)/);
+  let list=S.protocols.filter(p=>p.mine);
+  if(m){const f=S.protocols.find(p=>p.id==='DRI-'+String(+m[1]).padStart(6,'0'));if(f) list=[f];else return bot('Não encontrei o protocolo DRI-'+String(+m[1]).padStart(6,'0')+'. Confira o número.',{qr:menuQR})}
+  if(!list.length) return bot('Você ainda não tem pedidos registrados.',{qr:['Registrar problema','Voltar ao menu']});
+  bot(list.length===1?'Aqui está o seu pedido:':'Você tem '+list.length+' pedidos:');
+  list.slice().reverse().forEach(p=>bot(protoCard(p),{wide:true}));
+  bot('Quer fazer mais alguma coisa?',{qr:['Registrar problema','Voltar ao menu']});
+}
+
+/* Dúvidas */
+const FAQ=[
+  {k:/iptu|imposto|carne/,a:'O IPTU pode ser pago em cota única ou parcelado. A segunda via sai no portal da Prefeitura, em Tributos. Quer que eu te lembre antes do vencimento?',qr:[{label:'Sim, me lembre',do:()=>{addLog('Cidadão pediu lembrete do IPTU.');bot('Combinado. Vou te avisar aqui 3 dias antes do vencimento.',{qr:menuQR})}},'Voltar ao menu']},
+  {k:/consulta|vacina|ubs|posto|saude|medic/,a:'Consultas e vacinas são marcadas na sua UBS (Unidade Básica de Saúde). Posso te lembrar das próximas consultas e avisar também um familiar, se você autorizar.',qr:[{label:'Quero lembretes',do:()=>{addLog('Cidadão ativou lembretes de consulta.');bot('Ativado. Você vai receber lembretes aqui no WhatsApp um dia antes de cada consulta.',{qr:menuQR})}},'Voltar ao menu']},
+  {k:/coleta|lixo|reciclage/,a:'A coleta passa em dias fixos para cada bairro. Me diga seu bairro que eu informo os dias. Para entulho e móveis velhos, é preciso agendar a retirada.',qr:['Voltar ao menu']},
+  {k:/document|rg|certidao|identidade|cpf/,a:'Para documentos, o atendimento é com agendamento. Eu posso abrir o agendamento para você e mandar o lembrete do dia.',qr:['Falar com atendente','Voltar ao menu']},
+  {k:/onibus|transporte|linha|horario/,a:'Os horários das linhas de ônibus estão no site da CMTU. Me diga o número da linha que eu mostro os próximos horários.',qr:['Voltar ao menu']},
+];
+function faq(n){return FAQ.find(f=>f.k.test(n))}
+function answerFaq(f){S.flow=null;bot(esc(f.a)+'<br><span class="tag">Resposta de exemplo do protótipo</span>',{qr:f.qr})}
+function startDuvida(){
+  S.flow='duvida';
+  bot('Pode perguntar. Já sei responder sobre IPTU, consultas e vacinas, coleta de lixo, documentos e ônibus.',{qr:['IPTU','Consultas e vacinas','Coleta de lixo']});
+}
+function duvida(n){
+  const f=faq(n);if(f) return answerFaq(f);
+  S.flow=null;
+  bot('Ainda não sei responder isso. Posso chamar uma pessoa da Central de Atendimento?',{qr:[{label:'Falar com atendente',do:human},'Voltar ao menu']});
+}
+
+/* Consentimento */
+function consentStart(){
+  S.flow='consent';
+  bot('<div class="card warn"><h4>Posso atualizar seus cadastros?</h4>Seu novo endereço seria enviado à Saúde, à Educação e ao IPTU. Só faço isso com a sua permissão.</div>',{wide:true,qr:['Sim, atualizar','Escolher quais','Agora não']});
+}
+function consentAnswer(n){
+  if(/agora nao|nao|depois/.test(n)){S.flow=null;addLog('Cidadão recusou atualização de cadastro. Nada foi alterado.');return bot('Combinado. Nenhum cadastro foi alterado. Se mudar de ideia, é só me chamar.',{qr:menuQR})}
+  if(/escolher|quais/.test(n)){S.flow='consent_pick';return bot('Qual cadastro devo atualizar?',{qr:['Só Saúde','Só Educação','Só IPTU']})}
+  if(/sim|atualiz|pode/.test(n)){S.consent=['Saúde','Educação','IPTU'];return askNewAddr()}
+  bot('Toque em uma das opções:',{qr:['Sim, atualizar','Escolher quais','Agora não']});
+}
+function consentPick(n){
+  const m=/saude/.test(n)?'Saúde':/educa/.test(n)?'Educação':/iptu/.test(n)?'IPTU':null;
+  if(!m) return bot('Qual cadastro devo atualizar?',{qr:['Só Saúde','Só Educação','Só IPTU']});
+  S.consent=[m];askNewAddr();
+}
+function askNewAddr(){S.flow='consent_addr';bot('Qual é o novo endereço? Rua, número e bairro.');setTimeout(()=>input.focus(),50)}
+function consentAddr(raw){
+  if(raw.trim().length<6) return bot('Preciso de rua, número e bairro.');
+  S.flow=null;
+  const all=['Saúde','Educação','IPTU'];const off=all.filter(x=>!S.consent.includes(x));
+  addLog('Cadastro atualizado com consentimento em: '+S.consent.join(', ')+'.');
+  bot('Pronto. Atualizei seu endereço em: <b>'+S.consent.join(', ')+'</b>.'+(off.length?' Os cadastros de '+off.join(' e ')+' não foram alterados.':''),{qr:menuQR});
+}
+
+/* Atendimento humano */
+function human(){
+  S.flow='human';S.fila={hora:now()};
+  addLog('Cidadão entrou na fila de atendimento humano.');
+  renderPanel();ping('panel');
+  bot('Você entrou na fila de atendimento. Uma pessoa da Central vai responder por aqui. Tempo estimado: 3 minutos.');
+}
+function humanMsg(raw){
+  if(S.fila){S.fila.ultima=raw;renderPanel()}
+}
+
+/* Notificações vindas do painel */
+function notify(kind){
+  showPane('chat');
+  if(kind==='sus'){
+    addLog('Lembrete de consulta enviado.');
+    bot('<div class="card proto"><h4>Lembrete de consulta</h4>Amanhã, 15/11, às 14h, na UBS Centro. Leve o cartão do SUS e um documento com foto.</div>',{wide:true,qr:[
+      {label:'Confirmar presença',do:()=>{addLog('Cidadão confirmou presença na consulta.');bot('Presença confirmada. A UBS já foi avisada.',{qr:menuQR})}},
+      {label:'Preciso remarcar',do:()=>{addLog('Cidadão pediu para remarcar consulta.');bot('Pedi à UBS para remarcar. Vou te mandar a nova data aqui.',{qr:menuQR})}},
+      {label:'Avisar familiar',do:()=>{addLog('Lembrete reenviado ao contato autorizado.');bot('Pronto. Enviei o lembrete também para Ana (filha), seu contato autorizado.',{qr:menuQR})}}
+    ]});
+  }else if(kind==='iptu'){
+    addLog('Aviso de prazo do IPTU enviado.');
+    bot('<div class="card warn"><h4>IPTU vence em 3 dias</h4>A parcela de novembro vence em 17/11. Quer receber a segunda via aqui?</div>',{wide:true,qr:[
+      {label:'Receber segunda via',do:()=>{addLog('Segunda via do IPTU enviada.');bot('Enviei a segunda via. Código de barras: 8166 0000 0012 3450 0110 (exemplo).<br><span class="tag">Dado fictício</span>',{qr:menuQR})}},
+      {label:'Já paguei',do:()=>bot('Obrigada! Se o pagamento já foi feito, pode ignorar este aviso.',{qr:menuQR})}
+    ]});
+  }else{
+    addLog('Alerta de chuva forte enviado aos moradores da região.');
+    bot('<div class="card alert"><h4>Alerta da Defesa Civil</h4>Chuva forte prevista para hoje à tarde, com risco de alagamento em áreas baixas. Evite atravessar ruas alagadas.</div>',{wide:true,qr:[
+      {label:'Relatar alagamento',do:()=>route('rua alagada aqui',{})},
+      {label:'Entendi',do:()=>bot('Fique em segurança. Estou por aqui se precisar.',{qr:menuQR})}
+    ]});
+  }
+}
+function advance(id){
+  const p=S.protocols.find(x=>x.id===id);if(!p||p.status>=3) return;
+  p.status++;p.fresh=false;
+  addLog(p.id+': '+STEPS[p.status]+'.');
+  renderPanel();
+  if(!p.mine) return;
+  if(p.status===2) bot('Novidade no protocolo <b>'+p.id+'</b>: a equipe de '+esc(p.setor)+' está a caminho.'+protoCard(p).replace('class="card proto"','class="card proto" style="margin-top:6px"'),{wide:true});
+  if(p.status===3){
+    S.rateId=p.id;
+    bot('Protocolo <b>'+p.id+'</b> concluído! O problema foi resolvido?',{qr:[
+      {label:'Sim, resolvido',do:()=>{addLog(p.id+': cidadão confirmou a solução.');bot('Que bom! Obrigada por ajudar a cuidar de Londrina.',{qr:menuQR})}},
+      {label:'Não foi resolvido',do:()=>{p.status=2;addLog(p.id+': reaberto a pedido do cidadão.');renderPanel();ping('panel');bot('Reabri o protocolo <b>'+p.id+'</b> e avisei o setor. Vou te atualizar aqui.',{qr:menuQR})}}
+    ]});
+  }
+}
+function attend(){
+  if(!S.fila) return;
+  S.fila=null;addLog('Atendente Ana assumiu a conversa.');renderPanel();showPane('chat');
+  bot('Olá, aqui é a Ana, da Central de Atendimento. Já li o que você contou para a Drina. Como posso ajudar?',{agent:'Atendente · Ana',qr:['Voltar ao menu']});
+}
+
+/* ---------- painel ---------- */
+function addLog(txt){S.log.unshift({t:now(),txt});renderLog()}
+function renderLog(){$('#log').innerHTML=S.log.slice(0,12).map(l=>'<li><time>'+l.t+'</time><span>'+esc(l.txt)+'</span></li>').join('')}
+function renderPanel(){
+  const ps=S.protocols.slice().sort((a,b)=>{
+    const w=p=>(p.status===3?0:2)+(p.prio==='Urgente'?1:0);
+    return w(b)-w(a)||b.id.localeCompare(a.id);
+  });
+  $('#s-open').textContent=ps.filter(p=>p.status<3).length;
+  $('#s-urg').textContent=ps.filter(p=>p.status<3&&p.prio==='Urgente').length;
+  $('#s-done').textContent=ps.filter(p=>p.status===3).length;
+  $('#list').innerHTML=ps.map(p=>{
+    const pr=p.prio.toLowerCase();
+    return '<li class="occ p-'+pr+(p.status===3?' done':'')+(p.fresh?' flash':'')+'">'+
+      '<div class="occ-top"><span class="pid">'+p.id+'</span><span class="pill '+pr+'">'+p.prio+'</span>'+(p.mine?'<span class="pill voce">Cidadão da demo</span>':'')+'<span>'+p.hora+' · '+p.origem+'</span></div>'+
+      '<div class="ttl">'+esc(p.cat)+'</div>'+
+      '<div class="meta">'+esc(p.end)+' · Setor: '+esc(p.setor)+'</div>'+
+      (p.relato?'<div class="rel">“'+esc(p.relato)+'”</div>':'')+
+      '<div><div class="track">'+STEPS.map((s,i)=>'<i class="'+(i<=p.status?'on':'')+'"></i>').join('')+'</div><span class="st">'+STEPS[p.status]+'</span></div>'+
+      '<div class="side">'+(p.foto?'<img class="thumb" alt="Foto da ocorrência" src="'+p.foto+'">':'')+(p.status<3?'<button class="btn" type="button" data-adv="'+p.id+'">Avançar etapa</button>':'')+'</div>'+
+    '</li>';
+  }).join('');
+  S.protocols.forEach(p=>p.fresh=false);
+  const fila=$('#fila');
+  if(S.fila){
+    fila.hidden=false;
+    fila.innerHTML='<div class="fila"><div><b>1 cidadão aguardando atendimento humano</b><br><span style="font-size:13px">Na fila desde '+S.fila.hora+(S.fila.ultima?' · última mensagem: “'+esc(S.fila.ultima)+'”':'')+'</span></div><button class="btn primary" type="button" id="attend">Assumir conversa</button></div>';
+  }else{fila.hidden=true;fila.innerHTML=''}
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(b) advance(b.dataset.adv)});
+$('#fila').addEventListener('click',e=>{if(e.target.id==='attend') attend()});
+$('#n-sus').addEventListener('click',()=>notify('sus'));
+$('#n-iptu').addEventListener('click',()=>notify('iptu'));
+$('#n-chuva').addEventListener('click',()=>notify('chuva'));
+
+/* ---------- abas (telas estreitas) ---------- */
+const badges={chat:0,panel:0};
+function narrow(){return window.matchMedia('(max-width: 899px)').matches}
+function showPane(name){
+  if(!narrow()) return;
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+name));
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.pane===name)));
+  badges[name]=0;paintBadges();
+  if(name==='chat') scroll();
+}
+function ping(name){
+  if(!narrow()) return;
+  const active=document.querySelector('.pane.active');
+  if(active&&active.id==='pane-'+name) return;
+  badges[name]++;paintBadges();
+}
+function paintBadges(){for(const k in badges){const b=$('#badge-'+k);b.hidden=!badges[k];b.textContent=badges[k]}}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPane(t.dataset.pane)));
+
+/* ---------- entrada ---------- */
+const sendBtn=$('#sendbtn');
+function syncSend(){const t=!!input.value.trim();$('#ico-mic').hidden=t;$('#ico-send').hidden=!t;sendBtn.setAttribute('aria-label',t?'Enviar':'Simular áudio')}
+input.addEventListener('input',syncSend);
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=input.value.trim();
+  if(!v){sheet.hidden=false;sheet.querySelector('button').focus();return}
+  input.value='';syncSend();userText(v);
+});
+sheet.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b) return;
+  sheet.hidden=true;
+  if(b.dataset.say) userAudio(b.dataset.say);
+});
+$('#clip').addEventListener('click',()=>fileIn.click());
+fileIn.addEventListener('change',()=>{
+  const f=fileIn.files&&fileIn.files[0];fileIn.value='';
+  if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    userPhoto(r.result);
+    if(S.flow==='reg_photo'){S.draft.foto=r.result;regConfirm()}
+    else if(S.flow==='reg_confirm'||S.flow==='reg_where'||S.flow==='reg_what'){S.draft.foto=r.result;bot('Recebi a foto.')}
+    else{S.flow='reg_what';S.draft={foto:r.result};bot('Recebi a foto. O que ela mostra? Ex.: buraco, lâmpada apagada, árvore caída.')}
+  };
+  r.readAsDataURL(f);
+});
+
+let sample=null;
+function samplePhoto(){
+  if(sample) return sample;
+  try{
+    const c=document.createElement('canvas');c.width=400;c.height=300;const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,'#6E6A68');g.addColorStop(1,'#4C4846');x.fillStyle=g;x.fillRect(0,0,400,300);
+    for(let i=0;i<2600;i++){const v=60+Math.random()*70|0;x.fillStyle='rgba('+v+','+v+','+(v-4)+',.55)';x.fillRect(Math.random()*400,Math.random()*300,2,2)}
+    x.fillStyle='#E8DFA8';x.fillRect(0,40,400,8);
+    x.beginPath();x.ellipse(205,190,120,58,-.08,0,Math.PI*2);x.fillStyle='#2A2523';x.fill();
+    x.beginPath();x.ellipse(205,198,96,40,-.08,0,Math.PI*2);x.fillStyle='#3E5560';x.fill();
+    x.strokeStyle='#8C8580';x.lineWidth=3;x.beginPath();x.ellipse(205,188,124,62,-.08,0,Math.PI*2);x.stroke();
+    x.fillStyle='rgba(255,255,255,.85)';x.font='bold 14px sans-serif';x.fillText('Foto de exemplo',12,286);
+    sample=c.toDataURL('image/jpeg',.8);
+  }catch(e){sample='data:image/gif;base64,R0lGODlhAQABAIAAAJmZmQAAACwAAAAAAQABAAACAkQBADs='}
+  return sample;
+}
+
+function start(){
+  S=fresh();S.gen=(start.gen=(start.gen||0)+1);
+  queue=Promise.resolve();hideTyping();
+  chat.innerHTML='<div class="day">Hoje</div>';
+  sheet.hidden=true;input.value='';syncSend();
+  badges.chat=0;badges.panel=0;paintBadges();
+  renderPanel();renderLog();
+  addMsg('bot','Olá! Eu sou a Drina, assistente da Prefeitura de Londrina. Como posso ajudar?');
+  setQR(menuQR);
+}
+$('#reset').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}start();showPane('chat')});
+start();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projetos de Marcos Iurak</title>
+<meta name="description" content="Portfólio pessoal de Marcos Iurak com sete aplicativos: Casa em Dia, Raio-X Comercial, Conecta Alta, Drina, Grimório, Os Pactuados e Arquivo de Agente. Cada projeto tem faixa de cor própria, capturas de tela reais, o que faz, tecnologias e link quando é público. Repositório de projetos, site de portfólio.">
+<meta property="og:title" content="Projetos de Marcos Iurak"><meta property="og:description" content="Sete aplicativos e protótipos para a casa, a cidade, a saúde e a mesa de RPG."><meta property="og:type" content="website"><meta property="og:url" content="https://marcosiurak.github.io/"><meta property="og:image" content="https://marcosiurak.github.io/img/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffc62e,#2a2109);--ink:light-dark(#1b1608,#fbeec6);--hot:light-dark(#c2300f,#ff8a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 "Familjen Grotesk","Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,p,ul{margin:0}h1,h2{line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{overflow:hidden}
+.hero .in{padding-top:clamp(24px,4vw,52px);display:grid;gap:clamp(24px,4vw,44px)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+h1{font-size:clamp(40px,7vw,52px);font-weight:700}
+.head p{max-width:46ch;font-size:18px}
+.pics{position:relative;aspect-ratio:1240/520;margin-bottom:-2px}
+.pics img{position:absolute;border-radius:12px;box-shadow:0 14px 34px #3d2a0066}
+.p1{width:58%;left:21%;top:0}.p2{width:44%;left:0;top:24%}.p3{width:44%;right:0;top:30%}.pics .p4{width:20%;left:40%;top:17%;border-radius:20px;border:5px solid #1b1608}
+nav{background:light-dark(#1b1608,#0f0c04);color:#ffdf8a;position:relative}
+nav .in{display:flex;flex-wrap:wrap;gap:0 26px;padding-block:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+@media(max-width:640px){.head{grid-template-columns:minmax(0,1fr)}.pics{aspect-ratio:1/.92}.p1{width:92%;left:4%}.p2{width:74%;left:-8%;top:38%}.p3{width:74%;right:-8%;top:56%}.pics .p4{width:33%;left:34%;top:22%;border-width:4px;border-radius:16px}}
+</style>
+<header class="hero"><div class="in">
+<div class="head"><h1>Marcos Iurak</h1><p>Faço aplicativos para problemas concretos: a rotina da casa, o atendimento da cidade, a alta do hospital e a mesa de RPG. Aqui estão os sete mais bem acabados.</p></div>
+<div class="pics" aria-hidden="true"><img class="p1" src="img/atlas.jpg" alt="" width="1280" height="800"><img class="p2" src="img/drina2.jpg" alt="" width="1280" height="800"><img class="p3" src="img/conecta3.jpg" alt="" width="1280" height="800"><img class="p4" src="img/casa-inicio.jpg" alt="" width="624" height="1248"></div>
+</div></header>
+<nav aria-label="Projetos"><div class="in"><a href="#casa">Casa em Dia</a><a href="#raiox">Raio-X Comercial</a><a href="#conecta">Conecta Alta</a><a href="#drina">Drina</a><a href="#grimorio">Grimório</a><a href="#pactuados">Os Pactuados</a><a href="#agente">Arquivo de Agente</a></div></nav>
+<style>
+.pj{background:var(--b);color:var(--f);padding-block:clamp(44px,7vw,88px)}
+.pj .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,72px);align-items:center}
+.pj.r .tx{order:2}.pj.r .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+h2{font-size:clamp(32px,4.6vw,46px);font-weight:700}
+.pj .tipo{font-weight:500;margin:8px 0 18px}
+.pj ul{padding-left:1.1em;margin-block:16px}.pj li{margin-bottom:7px}
+.tec{font-size:15px;border-top:1px solid;padding-top:12px}
+.go{display:inline-flex;align-items:center;min-height:46px;margin-top:18px;padding:8px 20px;border-radius:99px;background:var(--f);color:var(--b);font-weight:700;text-decoration:none}.go:hover{text-decoration:underline}
+.priv{margin-top:16px;font-size:15px}
+figure{margin:0}figure>img{border-radius:12px;box-shadow:0 12px 32px #0004}
+figcaption{font-size:14px;margin-top:12px}
+.fones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
+.fones img{border-radius:clamp(12px,2vw,24px);border:clamp(3px,.5vw,6px) solid #10241f}.fones img:nth-child(2){margin-top:28px}.fones img:nth-child(3){margin-top:56px}
+#grimorio .in,#agente .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.duo{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+@media(max-width:820px){.pj .in,.pj.r .in,#grimorio .in,#agente .in{grid-template-columns:minmax(0,1fr)}.pj.r .tx{order:0}}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="pj" id="casa" style="--b:light-dark(#d7ead6,#14291d);--f:light-dark(#12352b,#dff1e1)"><div class="in"><div class="tx">
+<h2>Casa em Dia</h2><p class="tipo">Aplicativo para celular, uso da família</p>
+<p>Limpeza, lista de compras e finanças da casa em um só lugar, sincronizados entre os moradores.</p>
+<ul><li>Importa extrato em PDF, CSV, OFX ou foto e só registra depois da revisão.</li><li>O extrato é lido no próprio aparelho e nunca vai para o banco de dados.</li><li>Cada família tem sua casa, com convites individuais que podem ser cancelados.</li><li>Tem sistema de design próprio, tema claro e escuro e revisão de acessibilidade WCAG A/AA.</li></ul>
+<p class="tec">JavaScript, Firebase (Firestore e Hosting), PDF.js, Tesseract.js, GitHub Actions</p><p class="priv">Código privado.</p></div>
+<figure><div class="fones"><img src="img/casa-inicio.jpg" alt="Tela inicial com o progresso do dia e as próximas tarefas" width="624" height="1248"><img src="img/casa-limpeza.jpg" alt="Tarefas de limpeza separadas por cômodo" width="624" height="1248"><img src="img/casa-financas.jpg" alt="Orçamento do mês e botão de importar extrato" width="624" height="1248"></div><figcaption>Moradores e valores fictícios.</figcaption></figure></div></section>
+
+<section class="pj r" id="raiox" style="--b:light-dark(#1f5fa8,#0f2f57);--f:#fff"><div class="in"><div class="tx">
+<h2>Raio-X Comercial</h2><p class="tipo">Projeto final de IA Aplicada (SENAI/TCS), em equipe de quatro</p>
+<p>Prepara um vendedor para a primeira reunião com uma companhia aberta, a partir das demonstrações entregues à CVM.</p>
+<ul><li>Mostra seis indicadores com a fonte de cada número e compara com empresas de perfil parecido.</li><li>Sugere perguntas para a reunião e cinco empresas para prospectar.</li><li>A IA escreve o texto, mas nunca os números: eles vêm da tabela e passam por um validador.</li></ul>
+<p><strong>Minha parte:</strong> catálogo em PostgreSQL, análise exploratória dos dados, BPMN do processo e os links das fontes na CVM.</p>
+<p class="tec" style="margin-top:16px">Python, Pandas, scikit-learn, PostgreSQL, Streamlit, LangChain com Gemini, Docker, Terraform</p>
+<a class="go" href="https://github.com/MiguelGrispan/trabalho-tcs">Ver código no GitHub</a></div>
+<figure><img src="img/raiox.jpg" alt="Tabela com indicadores da WEG, valores do grupo e a conta de origem de cada um" width="1280" height="640"><figcaption>Cada indicador aponta a conta do documento de onde saiu.</figcaption></figure></div></section>
+
+<section class="pj" id="conecta" style="--b:light-dark(#fff,#101a17);--f:light-dark(#0f3d2e,#d9f3e6)"><div class="in"><div class="tx">
+<h2>Conecta Alta</h2><p class="tipo">Protótipo funcional para a saúde pública</p>
+<p>Acompanha o paciente da alta no hospital até o atendimento na UBS, para que ninguém se perca no caminho.</p>
+<ul><li>O hospital gera o plano de alta e um QR Code, que leva só uma chave aleatória, sem dados do paciente.</li><li>A UBS lê o código, confirma e registra o atendimento.</li><li>O gestor vê quem passou do prazo e qual é o próximo passo.</li><li>Uma demonstração guiada percorre as quatro etapas.</li></ul>
+<p class="tec">JavaScript, HTML e CSS, leitura e geração de QR Code, PDF</p>
+<a class="go" href="conecta/">Abrir protótipo</a></div>
+<figure><img src="img/conecta3.jpg" alt="Painel do gestor com taxas de retorno e lista de busca ativa" width="1280" height="800"><figcaption>Painel do gestor. Pacientes, hospitais e UBS fictícios.</figcaption></figure></div></section>
+
+<section class="pj r" id="drina" style="--b:light-dark(#f3c9da,#35172a);--f:light-dark(#3b1530,#fbe3ee)"><div class="in"><div class="tx">
+<h2>Drina</h2><p class="tipo">Protótipo de assistente da prefeitura no WhatsApp</p>
+<p>O cidadão de Londrina conta o problema por texto, áudio ou foto, e a ocorrência chega classificada ao painel da Prefeitura.</p>
+<ul><li>Reconhece risco imediato, orienta a pessoa a se afastar e mostra os telefones de emergência.</li><li>Gera protocolo e mostra o andamento em quatro etapas.</li><li>Cada resposta pode ser ouvida, e há simulação de áudio na entrada.</li><li>Inclui um kit de telas e componentes com contraste verificado.</li></ul>
+<p class="tec">JavaScript, HTML e CSS, síntese de voz do navegador, design de interface</p>
+<a class="go" href="drina/">Abrir protótipo</a></div>
+<figure><img src="img/drina2.jpg" alt="Conversa sobre árvore caída na fiação ao lado do painel com a ocorrência marcada como urgente" width="1280" height="800"><figcaption>Simulação com dados fictícios. Não é um serviço oficial da Prefeitura.</figcaption></figure></div></section>
+
+<section class="pj" id="grimorio" style="--b:light-dark(#7d2630,#3a1218);--f:#ffe9cb"><div class="in"><div class="tx">
+<h2>Grimório</h2><p class="tipo">Companheiro de mesa para uma campanha de Tormenta20</p>
+<p>Reúne o que o mestre e os jogadores precisam durante a sessão e funciona sem internet, em um único arquivo.</p>
+<p class="tec" style="margin-top:18px">JavaScript, HTML e CSS, SVG, armazenamento local</p><p class="priv">Código privado. Ferramenta de fã, sem vínculo com a Jambô Editora.</p></div>
+<ul style="margin:0"><li>O mapa de combate controla turnos, deslocamento, paredes e terreno difícil.</li><li>Uma segunda janela leva o mapa para a TV sem revelar os pontos de vida das criaturas.</li><li>As fichas calculam perícias, defesa e magia e rolam os dados.</li><li>O mestre exporta para os jogadores só o que já foi revelado.</li><li>Um guia com exercícios ensina quem nunca jogou.</li></ul>
+<div class="duo"><figure><img src="img/atlas.jpg" alt="Mapa ilustrado com montanhas, bosques, rio e locais marcados" width="1280" height="800"><figcaption>Atlas da jornada</figcaption></figure><figure><img src="img/combate.jpg" alt="Mapa de combate quadriculado com rio, ponte e ruínas" width="1280" height="800"><figcaption>Mapa de combate</figcaption></figure></div></div></section>
+
+<section class="pj r" id="pactuados" style="--b:light-dark(#16181b,#0b0c0e);--f:#f1ece4"><div class="in"><div class="tx">
+<h2>Os Pactuados</h2><p class="tipo">Mesa virtual para RPG de investigação</p>
+<p>O mestre importa uma planta, posiciona personagens e objetos e revela o cenário aos poucos.</p>
+<ul><li>Tem luzes com cor, raio e intensidade, e névoa de guerra pintada com pincel.</li><li>A visão do mestre é separada da visão dos jogadores.</li><li>Inclui régua, grade, dados, ordem de turnos, desfazer e refazer.</li><li>A sessão pode ser salva e exportada.</li></ul>
+<p class="tec">JavaScript, HTML e CSS, sem instalação</p>
+<a class="go" href="https://github.com/MarcosIurak/map">Ver código no GitHub</a></div>
+<figure><img src="img/mesa2.jpg" alt="Mesa virtual escura com ferramentas, objetos no mapa e uma fonte de luz" width="1280" height="800"><figcaption>Mapa vazio com objetos e uma luz acesa.</figcaption></figure></div></section>
+
+<section class="pj" id="agente" style="--b:light-dark(#d3c59b,#2c2716);--f:light-dark(#2a2110,#f0e6c8)"><div class="in"><div class="tx">
+<h2>Arquivo de Agente</h2><p class="tipo">Ficha de personagem do universo d’Os Pactuados</p>
+<p>Cada jogador monta seu agente em um dossiê confidencial, e o mestre acompanha todos em um painel com senha.</p>
+<p class="tec" style="margin-top:18px">Python no servidor, sem framework, JavaScript, HTML e CSS</p><p class="priv">Código privado.</p></div>
+<ul style="margin:0"><li>Profissão, arquétipo e manifestação definem juntos os poderes do agente.</li><li>Atributos e perícias respeitam os limites de cada nível.</li><li>Um medidor de corrupção mostra o avanço da entidade, com registro das rupturas.</li><li>O catálogo de poderes filtra por nível, profissão e manifestação.</li><li>A ficha pronta pode ser salva e impressa.</li></ul>
+<div class="duo"><figure><img src="img/ficha.jpg" alt="Dossiê do agente com identidade, profissão e arquétipo" width="1280" height="800"><figcaption>Ficha de um agente de exemplo</figcaption></figure><figure><img src="img/dons.jpg" alt="Catálogo de poderes filtrado por soldado e sombras" width="1280" height="800"><figcaption>Catálogo de poderes</figcaption></figure></div></div></section>
+</main>
+<footer><style>footer .in{padding-block:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}footer p{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.15;max-width:24ch}footer .go{--f:var(--ink);--b:var(--sun);margin:0}</style>
+<div class="in"><p>O restante do meu trabalho está no GitHub.</p><a class="go" href="https://github.com/MarcosIurak">github.com/MarcosIurak</a></div></footer>
+</body></html>

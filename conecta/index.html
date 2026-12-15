@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conecta Alta · Informação que acompanha, cuidado que continua</title>
+<link rel="icon" href="assets/conecta-alta-mark.svg" type="image/svg+xml">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">
+        <span class="mark"><img src="assets/conecta-alta-mark.svg" alt=""></span>
+        <div><h1>Conecta <span>Alta</span></h1><p>Informação que acompanha, cuidado que continua</p></div>
+      </div>
+      <div class="side"><button class="tourbtn" id="restart" type="button" title="Apaga as alterações e volta ao início">Reiniciar</button><button class="tourbtn" id="tourbtn" type="button">Começar demonstração</button></div>
+    </div>
+    <nav class="route" id="route" aria-label="Etapas do cuidado"></nav>
+  </div>
+</header>
+<div class="demobar" id="demobar" role="toolbar" aria-label="Controles da demonstração" hidden><span class="tourstat" id="tourstat" hidden aria-live="off"></span><button class="tourbtn" id="tourtxt" type="button" hidden aria-pressed="false">Mostrar roteiro</button><button class="tourbtn" id="tourstop" type="button" hidden>Encerrar</button><button class="tourbtn go" id="tournext" type="button" hidden>Próximo</button></div>
+<div class="wrap">
+  <div class="who" id="who"></div>
+  <main id="app"></main>
+  <aside class="tour" id="tour" hidden aria-live="polite" aria-label="Tutorial">
+    <button class="tx" id="t-x" type="button" aria-label="Fechar tutorial">×</button>
+    <div class="tstep" id="t-n"></div>
+    <h3 id="t-h"></h3>
+    <p id="t-p"></p>
+    <div class="tbar"><i id="t-bar"></i></div>
+    <div class="ttick" title="Tempo até o próximo passo"><i id="t-tick"></i></div>
+    <div class="tnav"><button class="btn sec sm" id="t-prev" type="button">Anterior</button><div><button class="btn sec sm" id="t-play" type="button" aria-pressed="true">Pausar</button><button class="btn sm" id="t-next" type="button">Próximo</button></div></div>
+  </aside>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <footer>Protótipo de demonstração. Pacientes, hospitais e UBS são fictícios. Os dados ficam só neste navegador. O QR Code leva apenas uma chave aleatória, sem dados do paciente. Use <b>Reiniciar</b>, no topo, para voltar aos dados de exemplo.</footer>
+  <dialog class="dlg" id="dlg" aria-labelledby="dlg-h"></dialog>
+</div>
+<script referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script referrerpolicy="no-referrer" src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
