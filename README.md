@@ -1,4 +1,4 @@
-# Projetos de Marcos Iurak
+# Portfólio de Marcos Iurak
 
 Portfólio com sete aplicativos e protótipos: https://marcosiurak.github.io
 
